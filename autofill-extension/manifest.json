@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Publisher Autofill",
+  "version": "1.0.0",
+  "description": "Fills sign-up forms with details from the Publisher app on this PC. It never clicks Sign up for you.",
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://www.tiktok.com/*",
+        "https://accounts.google.com/*",
+        "https://www.youtube.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "128": "icon.png" }
+}
